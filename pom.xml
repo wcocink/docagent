@@ -58,6 +58,13 @@
               <mainClass>com.example.docagent.HelloBedrock</mainClass>
             </configuration>
           </execution>
+          <!-- mvn compile exec:java@stream -Dexec.args="800" -->
+          <execution>
+            <id>stream</id>
+            <configuration>
+              <mainClass>com.example.docagent.StreamBedrock</mainClass>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
     </plugins>
