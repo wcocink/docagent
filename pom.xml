@@ -65,6 +65,13 @@
               <mainClass>com.example.docagent.StreamBedrock</mainClass>
             </configuration>
           </execution>
+          <!-- PROMPT_ARN=... mvn compile exec:java@prompt -Dexec.args="pergunta livre" -->
+          <execution>
+            <id>prompt</id>
+            <configuration>
+              <mainClass>com.example.docagent.PromptBedrock</mainClass>
+            </configuration>
+          </execution>
         </executions>
       </plugin>
     </plugins>

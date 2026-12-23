@@ -1,0 +1,15 @@
+[
+  {
+    "name": "padrao",
+    "templateType": "CHAT",
+    "modelId": "openai.gpt-oss-20b-1:0",
+    "inferenceConfiguration": { "text": { "temperature": 0.2, "maxTokens": 800 } },
+    "templateConfiguration": {
+      "chat": {
+        "system": [ { "text": "You are an assistant for engineering documentation. Answer in Portuguese, in exactly three bullet points." } ],
+        "messages": [ { "role": "user", "content": [ { "text": "{{question}}" } ] } ],
+        "inputVariables": [ { "name": "question" } ]
+      }
+    }
+  }
+]
