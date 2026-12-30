@@ -1,0 +1,11 @@
+Runbook: Payments API returns 5xx errors
+
+This runbook is used by the on-call engineer of the Payments team when the error rate of the Payments API goes above 2 percent for five minutes. The alert is called payments-api-5xx-high and it arrives in the on-call channel and by phone call. First open the Payments dashboard and check three graphs: error rate, p95 latency and database connections. If the error rate is high but latency is normal, the cause is usually a bad deployment, so look at the deployment history of the last hour before anything else.
+
+If the last deployment happened less than 60 minutes before the alert, roll it back first and investigate later. The rollback command is run from the deploy tool and it takes about 10 minutes to finish. After the rollback, wait five minutes and check the error rate again. Never roll back more than one version without asking the engineering manager, because older versions may not be compatible with the current database schema.
+
+When latency is high and the number of database connections is close to the limit of 500, the database is saturated. Check the slow query list in the database console and stop any query that has been running for more than 60 seconds. If the primary database does not recover within 10 minutes, start a failover to a read replica. The failover takes about 30 seconds and the application reconnects by itself, but the on-call engineer must confirm that writes are accepted by creating a test payment in the sandbox.
+
+The Payments API keeps exchange rates in a cache. If customers report wrong prices but the error rate is normal, flush the exchange rate cache with the admin endpoint and wait two minutes for it to refill from the provider. Do not flush the cache during the first hour of a sale, because the provider limits requests and the refill could be blocked.
+
+For communication, post an update in the incident channel every 15 minutes while the incident is open. If customers cannot pay for more than 20 minutes, the on-call engineer must page the incident manager and ask support to publish a notice on the status page. When the incident is closed, create a post-mortem document within two working days and link it in the incident channel.

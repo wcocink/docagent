@@ -33,6 +33,11 @@
       <artifactId>bedrockruntime</artifactId>
       <version>${awssdk.version}</version>
     </dependency>
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>bedrockagentruntime</artifactId>
+      <version>${awssdk.version}</version>
+    </dependency>
     <!-- Necessario para o SDK ler a sessao do `aws login` (login_session no perfil) -->
     <dependency>
       <groupId>software.amazon.awssdk</groupId>
@@ -70,6 +75,13 @@
             <id>prompt</id>
             <configuration>
               <mainClass>com.example.docagent.PromptBedrock</mainClass>
+            </configuration>
+          </execution>
+          <!-- KB_ID=... mvn -q compile exec:java@rag -Dexec.args="pergunta livre" -->
+          <execution>
+            <id>rag</id>
+            <configuration>
+              <mainClass>com.example.docagent.RagManual</mainClass>
             </configuration>
           </execution>
         </executions>
